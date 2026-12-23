@@ -60,7 +60,7 @@ export type SearchResponse = {
   /** "live" when a Yelp key was configured, "demo" when running on sample data. */
   mode: "live" | "demo";
   params: SearchParams;
-  /** Raw record count before dedupe — the "100+ venues ingested" number. */
+  /** Raw record count before dedupe. */
   rawCount: number;
   /** Records dropped by the dedupe step. */
   duplicatesRemoved: number;

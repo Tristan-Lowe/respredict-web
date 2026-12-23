@@ -16,15 +16,31 @@ export function Results({ data }: { data: SearchResponse }) {
   const { venues, recommendations, rankingBasis, timeAdvice, params } = data;
   const threshold = params.partySize >= 6 ? 80 : 90;
 
+  const notices = data.notices.length > 0 && (
+    <div className="alert is-info">
+      <span className="alert-icon" aria-hidden="true">
+        !
+      </span>
+      <div>
+        {data.notices.map((n, i) => (
+          <div key={i}>{n}</div>
+        ))}
+      </div>
+    </div>
+  );
+
   if (venues.length === 0) {
     return (
-      <div className="panel">
-        <div className="empty">
-          <h3>No venues matched that search</h3>
-          <p>
-            Try widening the price filter, choosing a different cuisine, or adding more
-            zip codes.
-          </p>
+      <div className="stack">
+        {notices}
+        <div className="panel">
+          <div className="empty">
+            <h3>No venues matched that search</h3>
+            <p>
+              Try widening the price filter, choosing a different cuisine, or adding more
+              zip codes.
+            </p>
+          </div>
         </div>
       </div>
     );
@@ -34,18 +50,7 @@ export function Results({ data }: { data: SearchResponse }) {
 
   return (
     <div className="stack">
-      {data.notices.length > 0 && (
-        <div className="alert is-info">
-          <span className="alert-icon" aria-hidden="true">
-            !
-          </span>
-          <div>
-            {data.notices.map((n, i) => (
-              <div key={i}>{n}</div>
-            ))}
-          </div>
-        </div>
-      )}
+      {notices}
 
       <div className="stat-row">
         <div className="stat">

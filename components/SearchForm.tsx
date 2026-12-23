@@ -133,7 +133,9 @@ export function SearchForm({ onSearch, loading }: Props) {
             )}
             <span className="hint">
               {zipError ? (
-                <span style={{ color: "var(--critical)" }}>{zipError}</span>
+                <span role="alert" style={{ color: "var(--critical)" }}>
+                  {zipError}
+                </span>
               ) : (
                 <>Sample data covers {SAMPLE_ZIPS.join(", ")}. Up to 12 zips per search.</>
               )}

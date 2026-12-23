@@ -74,7 +74,7 @@ export default function Home() {
         <SearchForm onSearch={runSearch} loading={loading} />
 
         {error && (
-          <div className="alert is-error">
+          <div className="alert is-error" role="alert">
             <span className="alert-icon" aria-hidden="true">
               !
             </span>

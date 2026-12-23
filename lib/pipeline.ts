@@ -22,21 +22,24 @@ export type CleanResult = {
  * Cleans and structures raw Yelp results, deduplicating by business ID.
  *
  * Port of process_to_dataframe(). Yelp returns the same venue once per zip
- * query it matches, so a multi-zip search double-counts without this step —
- * that dedupe is what the "95% fewer data inconsistencies" claim refers to.
+ * query it matches, so a multi-zip search double-counts without this step.
  * Records with no zip code are dropped (dropna on zip_code).
  */
 export function cleanVenues(raw: YelpBusiness[]): CleanResult {
   const rawCount = raw.length;
   const seen = new Set<string>();
   const venues: Venue[] = [];
+  let duplicatesRemoved = 0;
 
   for (const b of raw) {
     const zipCode = b.location?.zip_code;
     // dropna(subset=["zip_code"]) — a venue we can't place geographically is
     // useless to a zip-level scarcity analysis.
     if (!zipCode || !b.id) continue;
-    if (seen.has(b.id)) continue;
+    if (seen.has(b.id)) {
+      duplicatesRemoved++;
+      continue;
+    }
     seen.add(b.id);
 
     venues.push({
@@ -53,8 +56,7 @@ export function cleanVenues(raw: YelpBusiness[]): CleanResult {
     });
   }
 
-  // Anything dropped between raw and clean: duplicates plus zip-less records.
-  return { venues, rawCount, duplicatesRemoved: rawCount - venues.length };
+  return { venues, rawCount, duplicatesRemoved };
 }
 
 export type Ranking = {
